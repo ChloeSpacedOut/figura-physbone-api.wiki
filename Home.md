@@ -59,7 +59,11 @@ It should now pull your physBone in that direction! You can visualise the spring
 <img src="https://github.com/user-attachments/assets/d29fbf72-b2b9-4f48-8baf-e2bd22988d64" width="500">
 
 # Creating a Collider
-Colliders act as obstacles for your physBones. They will not (usually) pass through them, and will bounce off them. You can create a collider my making a new cube inside your avatar, and incliding either `collider` or `Collider` as a prefix. E.g. `collider1` or `colliderBody`. You **must** set a texture for this cube. It doesn't matter what texture, so its best just use a pre-existing one. You can hide the collider in blockbench if you wish. In game, any physBones should now collide with your collider. If you enable debug mode, your colliders will be visible.
+Colliders act as obstacles for your physBones. They will not (usually) pass through them, and will bounce off them. You can create a collider my making a new cube inside your avatar, and incliding either `collider` or `Collider` as a prefix. E.g. `collider1` or `colliderBody`. You **must** set a texture for this cube. It doesn't matter what texture, so its best just use a pre-existing one.
+
+<img src="https://github.com/user-attachments/assets/76c527be-48f8-4c28-8c9c-b4ca4e189565" width="800">
+
+You can hide the collider in blockbench if you wish. In game, any physBones should now collide with your collider. If you enable debug mode, your colliders will be visible.
 
 <img src="https://github.com/user-attachments/assets/17399ca7-0dde-49a5-8e57-f82e3b9167e9" width="500">
 
