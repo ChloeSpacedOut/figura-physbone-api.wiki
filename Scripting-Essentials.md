@@ -13,7 +13,9 @@ function events.entity_init()
 end
 ```
 # Editing your PhysBones
-To edit your physBones, you need to first access your physBone, then apply a function. The basic method of this is just `physBone.yourPhysBoneName:yourFunction()`, where `yourPhysBoneName` is the name of your physBone group in Blockbench, and `yourFunction` is a function from the DOCS. Editing your physBones **must** be done during of after `entitiy_init()`. For example:
+To edit your physBones, you need to first access your physBone, then apply a function. The basic method of this is just `physBone.yourPhysBoneName:yourFunction()`, where `yourPhysBoneName` is the name of your physBone group in Blockbench, and `yourFunction` is a function from the DOCS. Editing your physBones **must** be done during of after `entitiy_init()`.
+
+For example:
 ```lua
 local physBone = require('physBoneAPI')
 function events.entity_init()
