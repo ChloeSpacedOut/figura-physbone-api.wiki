@@ -165,7 +165,7 @@ physBone.myPhysBone:setRotMod(vec(0,0,-90))
 ## getRotMod()
 `<PhysBone>:getRotMod() → Returns Vector3`
 
-Returns the strength of gravity for this physBone.
+Returns the rotation modifier for this physBone.
 ```lua
 local rotMod = physBone.myPhysBone:getRotMod()
 ```
