@@ -9,7 +9,7 @@ myBone:setRotMod(vec(-90,0,0))
     :setSpringForce(70)
     :setEquilibrium(vec(1,0,0))
 ```
-You also have the option of using `newPhysBone()`.
+You also have the option of using `newPhysBone()`
 
 # Aligning your PhysBones Manually
 Instead of using `boneEnd`, you can also manually align your physBones with the `setRotMod()` function. This is simply a rotation that is applied to your model parts inside your physbone. Rotations are executed in reverse, meaning you can simply set your rotMod to the opposite of your model part's rotation without any issues. This may lead to unexpected behavior though, as conventionally objects are rotated by XYZ, not ZYX.
@@ -48,7 +48,7 @@ With `setNodeDensity()`, you can define how many nodes you want your physBone to
 <img src="https://github.com/user-attachments/assets/ea98b4e7-0d28-4003-9928-b17bf7171c61" width="400">
 
 ## Node Start Point
-With `setNodeStart()`, you set where nodes will begin in their distrobution with nodeDensity. For example, if you have a nodeStart of 0, nodeEnd of 1, and nodeDensity of 2, your nodes will be at 0.5 and 1. If nodeStart was instead -1, it would be 0 and 1.
+With `setNodeStart()`, you set where nodes will begin in their distrobution with nodeDensity. For example, if you have a nodeStart of 0, nodeEnd of 1, and nodeDensity of 2, your nodes will be at 0.5 and 1. If nodeStart was instead -1, it would be 0 and 1
 
 <img src="https://github.com/user-attachments/assets/fbf547f6-a61b-43c6-a63d-1769f976cc81" width="400">
 
