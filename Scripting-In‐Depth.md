@@ -32,26 +32,26 @@ By default, physBones only interact with colliders at a singular point, at the t
 
 You can manipulate nodes in the following ways:
 
-## Set the node radius
+## Node Radius
 With `setNodeRadius()`, you can make your node interact with colliders further away in a spherical radius. In debug mode, the radius is visible with a sphere mesh that expands based on the radius.
 
 <img src="https://github.com/user-attachments/assets/e1dad192-afdb-4df5-9a29-a2da296f0a18" width="400">
 
-## Set the nodeEnd point
+## Node End point
 With `setNodeEnd()`, you can change the point down the physBone your node will be placed
 
 <img src="https://github.com/user-attachments/assets/5227d2cb-52bb-4ffb-8e97-2ca944d6ce1f" width="400">
 
-## Set the node density
+## Node Density
 With `setNodeDensity()`, you can define how many nodes you want your physBone to have. It will distribute them evenly down the length of the physBone. Please note, nodes will **multiply** your instruction count based on how many collider faces you have, so keep them to a minimum. You can set nodeDensity to 0 to prevent all interaction with colliders from a physBone
 
 <img src="https://github.com/user-attachments/assets/ea98b4e7-0d28-4003-9928-b17bf7171c61" width="400">
 
-## set nodeStart point
+## Node Start Point
 With `setNodeStart()`, you set where nodes will begin in their distrobution with nodeDensity. For example, if you have a nodeStart of 0, nodeEnd of 1, and nodeDensity of 2, your nodes will be at 0.5 and 1. If nodeStart was instead -1, it would be 0 and 1.
 
 <img src="https://github.com/user-attachments/assets/fbf547f6-a61b-43c6-a63d-1769f976cc81" width="400">
 
 
-## set bounce
+## Bounce
 With `setBounce()`, you set how much your physBones will bounce. 0 is no bounce, and 1 is retain all energy. How much energy is retained in collisions can be buggy at times currently, especially around corners, to don't expect this to be consistent always
