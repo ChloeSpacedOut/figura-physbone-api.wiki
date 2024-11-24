@@ -15,18 +15,25 @@ myPhysBone = models.model.group:getPhysBone()
 ```
 # PhysBoneAPI
 ## setPreset()
-`<physBoneAPI>:setPreset(String ID, Number mass, Number length, Number gravity, Number airResistance, Number simSpeed, Vector3 equilibrium, Number springForce, Vector3 force, Vector3 rotMod, Vector3 vecMod, Number rollMod, Number nodeStart, Number nodeEnd, Number nodeDenisty, Number nodeRadius, Number bounce) → Returns nil`
+`<physBoneAPI>:setPreset(String presetID, Number mass, Number length, Number gravity, Number airResistance, Number simSpeed, Vector3 equilibrium, Number springForce, Vector3 force, Vector3 rotMod, Vector3 vecMod, Number rollMod, Number nodeStart, Number nodeEnd, Number nodeDenisty, Number nodeRadius, Number bounce) → Returns nil`
 
 Sets the default values of a preset. Can also create a new preset by entering a unique ID. By running this function pre-init, physBone can check for prefixes in your Blockbench model and generate physBones using this preset. Your ID is used as a prefix. If a a preset value as `nil`, it will use the default `physBone` value.
 ```lua
 physBone:setPreset("physZeroGrav",0,0)
 ```
 ## removePreset()
-`<physBoneAPI>:removePreset(String ID) → Returns nil`
+`<physBoneAPI>:removePreset(String presetID) → Returns nil`
 
 Removes a preset. By running this function pre-init, you can prevent physBone from checking for this preset.
 ```lua
 physBone:removePreset("physZeroGrav")
+```
+## newPhysBone()
+`<physBoneAPI>:newPhysBone(ModelPart, String presetID) → Returns PhysBone`
+
+Creates a new physBone using the entered preset.
+```lua
+physBone:getPhysBone(models.model.group)
 ```
 ## getPhysBone()
 `<physBoneAPI>:getPhysBone(ModelPart) → Returns PhysBone`
