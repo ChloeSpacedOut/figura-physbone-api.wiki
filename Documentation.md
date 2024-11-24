@@ -15,9 +15,9 @@ myPhysBone = models.model.group:getPhysBone()
 ```
 # PhysBoneAPI
 ## setPreset()
-`<physBoneAPI>:setPreset(String ID, Number gravity, Number airResistance, Number simSpeed, Vector2 equilibrium, Number springForce, Vector3 rotMod) → Returns nil`
+`<physBoneAPI>:setPreset(String ID, Number mass, Number length, Number gravity, Number airResistance, Number simSpeed, Vector3 equilibrium, Number springForce, Vector3 force, Vector3 rotMod, Vector3 vecMod, Number rollMod, Number nodeStart, Number nodeEnd, Number nodeDenisty, Number nodeRadius, Number bounce) → Returns nil`
 
-Sets the default values of a preset. Can also create a new preset by entering a unique ID. By running this function pre-init, physBone can check for prefixes in your blockbench model and generate physBones using this preset. Your ID is used at a prefix. If a a preset value as `nil`, it will use the default `physBone` value.
+Sets the default values of a preset. Can also create a new preset by entering a unique ID. By running this function pre-init, physBone can check for prefixes in your Blockbench model and generate physBones using this preset. Your ID is used as a prefix. If a a preset value as `nil`, it will use the default `physBone` value.
 ```lua
 physBone:setPreset("physZeroGrav",0,0)
 ```
@@ -49,6 +49,20 @@ physBone.myPhysBone:setMass(2)
 Returns the mass (weight) for this physBone.
 ```lua
 local mass = physBone.myPhysBone:getMass()
+```
+## setLength()
+`<PhysBone>:setLength(Number length) → Returns PhysBone`
+
+Sets the length of this physBone in Blockbench units. For normal physBones, default is `16`.
+```lua
+physBone.myPhysBone:setLength(5)
+```
+## getLength()
+`<PhysBone>:getLength() → Returns Number`
+
+Returns the length of this physBone.
+```lua
+local length = physBone.myPhysBone:getLength()
 ```
 ## setGravity()
 `<PhysBone>:setGravity(Number gravity) → Returns PhysBone`
@@ -92,20 +106,6 @@ Returns the simulation speed for this physBone.
 ```lua
 local simSpeed = physBone.myPhysBone:getSimSpeed()
 ```
-## setEquilibrium()
-`<PhysBone>:setEquilibrium(Vector 2 equilibrium) → Returns PhysBone`
-
-Sets the equilibrium state of the spring force for this physBone. For normal physBones, default is `vec(-90,0)`. The 2 values in the vector are rotations in degrees. The equilibrium is the state at which the spring force will always try and pull the pendulum towards.
-```lua
-physBone.myPhysBone:setEquilibrium(vec(45,0))
-```
-## getEquilibrium()
-`<PhysBone>:getEquilibrium() → Returns Vector 2`
-
-Returns the equilibrium state for this physBone.
-```lua
-local equilibrium = physBone.myPhysBone:getEquilibrium()
-```
 ## setSpringForce()
 `<PhysBone>:setSpringForce(Number springForce) → Returns PhysBone`
 
@@ -120,47 +120,145 @@ Returns the strength of the spring force for this physBone.
 ```lua
 local springForce = physBone.myPhysBone:getSpringForce()
 ```
-## setRotMod()
-`<PhysBone>:setRotMod(Vector 3 rotMod) → Returns PhysBone`
+## setEquilibrium()
+`<PhysBone>:setEquilibrium(Vector3 equilibrium) → Returns PhysBone`
 
-Sets the rotation modifyer for this physBone. This is useful for if your model parts don't match the physBone direction vector. For normal physBones, default is `vec(0,0,0)`.
+Sets the equilibrium vector of the spring force for this physBone. For normal physBones, default is `vec(0,-1,0)`. This is a normalized direction vector. The equilibrium is the state at which the spring force will always try and pull the pendulum towards.
 ```lua
-physBone.myPhysBone:setRotMod(vec(0,0,-90))
+physBone.myPhysBone:setEquilibrium(vec(1,0,0))
 ```
-## getRotMod()
-`<PhysBone>:getRotMod() → Returns Vector 3`
+## getEquilibrium()
+`<PhysBone>:getEquilibrium() → Returns Vector3`
 
-Returns the strength of gravity for this physBone.
+Returns the equilibrium vector for this physBone.
 ```lua
-local rotMod = physBone.myPhysBone:getRotMod()
+local equilibrium = physBone.myPhysBone:getEquilibrium()
 ```
 ## setForce()
-`<PhysBone>:setForce(Vector 3 force) → Returns PhysBone`
+`<PhysBone>:setForce(Vector3 force) → Returns PhysBone`
 
 Sets the custom force for this physBone. This allows for more direct control of the physBones. The force is applied constantly. For normal physBones, default is `vec(0,0,0)`.
 ```lua
 physBone.myPhysBone:setForce(vec(45,0,45))
 ```
 ## getForce()
-`<PhysBone>:getForce() → Returns Vector 3`
+`<PhysBone>:getForce() → Returns Vector3`
 
 Returns the custom force for this physBone.
 ```lua
 local force = physBone.myPhysBone:getForce()
 ```
-## setVecMod()
-`<PhysBone>:setVecMod(Vector 3 vecMod) → Returns PhysBone`
+## setRotMod()
+`<PhysBone>:setRotMod(Vector3 rotMod) → Returns PhysBone`
 
-Sets the vector modifyer for this physBone. This allows for scaling axies of the physBone vector, allowing restricted or exaggerated motion for specified axies. For normal physBones, default is `vec(1,1,1)`.
+Sets the rotation modifier for this physBone. This is useful for if your model parts don't match the physBone direction vector. Rotation modifier is applied in order ZYX instead of XYZ which may cause unexpected behavior. For normal physBones, default is `vec(0,0,0)`.
+```lua
+physBone.myPhysBone:setRotMod(vec(0,0,-90))
+```
+## getRotMod()
+`<PhysBone>:getRotMod() → Returns Vector3`
+
+Returns the strength of gravity for this physBone.
+```lua
+local rotMod = physBone.myPhysBone:getRotMod()
+```
+## setVecMod()
+`<PhysBone>:setVecMod(Vector3 vecMod) → Returns PhysBone`
+
+Sets the vector modifier for this physBone. This allows for scaling axis of the physBone vector, allowing restricted or exaggerated motion for specified axis. For normal physBones, default is `vec(1,1,1)`.
 ```lua
 physBone.myPhysBone:setVecMod(vec(1,1,0))
 ```
 ## getVecMod()
-`<PhysBone>:getVecMod() → Returns Vector 3`
+`<PhysBone>:getVecMod() → Returns Vector3`
 
-Returns the vector modifyer for this physBone.
+Returns the vector modifier for this physBone.
 ```lua
 local force = physBone.myPhysBone:getForce()
+```
+## setRollMod()
+`<PhysBone>:setRollMod(Number rollMod) → Returns PhysBone`
+
+Sets the roll modifyer for this physBone. This rotates the physBone model along the Y axis in degrees. For normal physBones, default is `0`.
+```lua
+physBone.myPhysBone:setRollMod(70)
+```
+## getRollMod()
+`<PhysBone>:getRollMod() → Returns Number`
+
+Returns the roll modifier for this physBone.
+```lua
+local rollMod = physBone.myPhysBone:getRollMod()
+```
+## setNodeStart()
+`<PhysBone>:setNodeStart(Number nodeStart) → Returns PhysBone`
+
+Sets the starting position in Blockbench units for node generation for this physBone. For normal physBones, default is `0`.
+```lua
+physBone.myPhysBone:setNodeStart(4)
+```
+## getNodeStart()
+`<PhysBone>:getNodeStart() → Returns Number`
+
+Returns the node starting position for this physBone.
+```lua
+local nodeStart = physBone.myPhysBone:getNodeStart()
+```
+## setNodeEnd()
+`<PhysBone>:setNodeEnd(Number nodeEnd) → Returns PhysBone`
+
+Sets the ending position in Blockbench units for node generation for this physBone. For normal physBones, default is `16`.
+```lua
+physBone.myPhysBone:setNodeEnd(8)
+```
+## getNodeEnd()
+`<PhysBone>:getNodeEnd() → Returns Number`
+
+Returns the node ending position for this physBone.
+```lua
+local nodeEnd= physBone.myPhysBone:getNodeEnd()
+```
+## setNodeDensity()
+`<PhysBone>:setNodeDensity(Number nodeDensity) → Returns PhysBone`
+
+Sets the number of nodes for this physBone. For normal physBones, default is `1`.
+```lua
+physBone.myPhysBone:setNodeDensity(4)
+```
+## getNodeDensity()
+`<PhysBone>:getNodeDensity() → Returns Number`
+
+Returns the node density for this physBone.
+```lua
+local nodeDensity = physBone.myPhysBone:getNodeDensity()
+```
+## setNodeRadius()
+`<PhysBone>:setNodeRadius(Number nodeRadius) → Returns PhysBone`
+
+Sets the collision radius for nodes for this physBone. For normal physBones, default is `0`.
+```lua
+physBone.myPhysBone:setNodeRadius(2)
+```
+## getNodeRadius()
+`<PhysBone>:getNodeRadius() → Returns Number`
+
+Returns the node radius for this physBone.
+```lua
+local nodeRadius = physBone.myPhysBone:getNodeRadius()
+```
+## setBounce()
+`<PhysBone>:setBounce(Number bounce) → Returns PhysBone`
+
+Sets the bounce factor (coefficient of restitution) for this physBone. This is a value between 0 and 1. For normal physBones, default is `0.75`.
+```lua
+physBone.myPhysBone:setBounce(0.4)
+```
+## getBounce()
+`<PhysBone>:getBounce() → Returns Number`
+
+Returns the bounce factor for this physBone.
+```lua
+local nodeStart = physBone.myPhysBone:getNodeStart()
 ```
 ## updateWithPreset()
 `<PhysBone>:updateWithPreset(String presetID) → Returns PhysBone`
