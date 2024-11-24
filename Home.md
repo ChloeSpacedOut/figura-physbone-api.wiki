@@ -11,7 +11,7 @@ To make a physbone, simply rename a blockbench **group** to include either `phys
 
 It's also recommended you add a second group inside your physBone and put all your model parts in there. If you're working with meshes, this will be required or they will break (Figura bug). You will be unable to edit the pos / rot / scale of the physBone, and any immediate children of the physBone, but subsequent children will be fine.
 
-# Presets
+# Default Presets
 ## physBone
 Makes your physBone swing like a pendulum. This is the default physBone setting. Also supports `PhysBone`
 
@@ -75,4 +75,4 @@ Here, you can disable faces by unchecking them. This will disable collision with
 
 <img src="https://github.com/user-attachments/assets/4382c7a5-fceb-4c83-84ec-c363d7df1a89" width="800">
 
-More advanced colliders will require scripting. This is explained HERE
+More advanced colliders will require setting up [collider nodes](https://github.com/ChloeSpacedOut/figura-physbone-api/wiki/Scripting-In%E2%80%90Depth#collider-nodes)
