@@ -267,6 +267,27 @@ Returns the bounce factor for this physBone.
 ```lua
 local nodeStart = physBone.myPhysBone:getNodeStart()
 ```
+## blacklistCollider()
+`<PhysBone>:blacklistCollider(String colliderID) → Returns PhysBone`
+
+Adds a collider to the collider blacklist for this physBone.
+```lua
+physBone.myPhysBone:blacklistCollider("myCollider")
+```
+## unBlacklistCollider()
+`<PhysBone>:unBlacklistCollider (String colliderID) → Returns PhysBone`
+
+Removes a collider from the collider blacklist for this physBone.
+```lua
+physBone.myPhysBone:unBlacklistCollider("myCollider")
+```
+## getColliderBlacklist()
+`<PhysBone>:getColliderBlacklist() → Returns Table colliderBlacklist`
+
+Returns the collider blacklist for this physBone.
+```lua
+local blacklist = physBone.myPhysBone:getColliderBlacklist()
+```
 ## updateWithPreset()
 `<PhysBone>:updateWithPreset(String presetID) → Returns PhysBone`
 
